@@ -65,8 +65,8 @@ public class StripeServiceImpl implements StripeService {
       throw new BillException("Le montant de la facture doit être positif");
     }
 
-    // Calculate 2% fees, rounded to 2 decimal places
-    BigDecimal fees = amount.multiply(new BigDecimal("0.10")).setScale(2, RoundingMode.HALF_UP);
+    // Calculate 12% fees, rounded to 2 decimal places
+    BigDecimal fees = amount.multiply(new BigDecimal("0.12")).setScale(2, RoundingMode.HALF_UP);
 
     // Stripe retrieves the amount in cents
     long amountInCents = amount.movePointRight(2).longValueExact();
@@ -110,7 +110,7 @@ public class StripeServiceImpl implements StripeService {
                           .setUnitAmount(feesInCents)
                           .setProductData(
                               SessionCreateParams.LineItem.PriceData.ProductData.builder()
-                                  .setName("Frais d’assurance et de gestion (10 %)")
+                                  .setName("Frais d’assurance et de gestion (12 %)")
                                   .build())
                           .build())
                   .build())

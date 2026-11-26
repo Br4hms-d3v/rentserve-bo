@@ -133,8 +133,8 @@ public class BillServiceImpl implements BillService {
 
     BigDecimal amount = bill.getAmount() != null ? bill.getAmount() : BigDecimal.ZERO;
 
-    // Taux de gestion : 10 %, comme sur ton modèle.
-    BigDecimal feeRate = new BigDecimal("0.10");
+    // Taux de gestion : 12 %, comme sur ton modèle.
+    BigDecimal feeRate = new BigDecimal("0.12");
 
     BigDecimal fees = amount.multiply(feeRate).setScale(2, RoundingMode.HALF_UP);
 
@@ -329,7 +329,7 @@ public class BillServiceImpl implements BillService {
         // Ligne 2 : frais (plus bas)
         drawText(
             content,
-            "Frais d'assurance et de gestion (10 %)",
+            "Frais d'assurance et de gestion (12 %)",
             tableX + 18,
             currentY - 45,
             10,
