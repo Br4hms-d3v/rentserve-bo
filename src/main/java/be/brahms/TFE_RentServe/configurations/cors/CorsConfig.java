@@ -35,7 +35,8 @@ public class CorsConfig implements WebMvcConfigurer {
   public void addCorsMappings(CorsRegistry registry) {
     registry
         .addMapping("/**") // for all routes
-        .allowedOrigins("http://localhost:4200") // Accept only localhost:4200
+//        .allowedOrigins("http://localhost:4200") // Accept only localhost:4200
+          .allowedOrigins("https://rentserve-test.netlify.app") // Call the netfly
         .allowedMethods(
             "GET", "POST", "PUT", "PATCH", "DELETE",
             "OPTIONS") // Accept all methode GET, Put, Patch, Delete
