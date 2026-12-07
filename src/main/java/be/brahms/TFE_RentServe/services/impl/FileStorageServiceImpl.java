@@ -26,11 +26,21 @@ public class FileStorageServiceImpl implements FileStorageService {
    * @param dir the main folder for uploaded files
    * @throws IllegalStateException if the folder does not exist
    */
+//  public FileStorageServiceImpl(@Value("${app.upload-dir}") String dir) {
+//    this.rootDirectory = Paths.get(dir).toAbsolutePath().normalize();
+//
+//    if (!Files.isDirectory(this.rootDirectory)) {
+//      throw new IllegalStateException("Dossier introuvable");
+//    }
+//  }
   public FileStorageServiceImpl(@Value("${app.upload-dir}") String dir) {
     this.rootDirectory = Paths.get(dir).toAbsolutePath().normalize();
 
-    if (!Files.isDirectory(this.rootDirectory)) {
-      throw new IllegalStateException("Dossier introuvable");
+    try {
+      Files.createDirectories(this.rootDirectory);
+    } catch (IOException e) {
+      throw new IllegalStateException(
+              "Impossible de créer le dossier d'upload : " + this.rootDirectory, e);
     }
   }
 
@@ -64,10 +74,16 @@ public class FileStorageServiceImpl implements FileStorageService {
       throw new SecurityException("Le chemin n'existe pas");
     }
 
+//    try {
+//      Files.copy(file.getInputStream(), target, StandardCopyOption.REPLACE_EXISTING);
+//    } catch (IOException e) {
+//      throw new PictureException("Impossible d'enregistre la photo");
+//    }
     try {
+      Files.createDirectories(targetDirectory);
       Files.copy(file.getInputStream(), target, StandardCopyOption.REPLACE_EXISTING);
     } catch (IOException e) {
-      throw new PictureException("Impossible d'enregistre la photo");
+      throw new PictureException("Impossible d'enregistrer la photo");
     }
     return safeName;
   }
